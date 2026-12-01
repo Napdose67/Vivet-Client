@@ -1,0 +1,25 @@
+name: Crear EXE
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Descomprimir
+        run: Expand-Archive -Path vivet-exe.zip -DestinationPath app
+      - name: Instalar
+        working-directory: app
+        run: npm install
+      - name: Crear exe
+        working-directory: app
+        run: npx --yes electron-builder@26 --win --publish never
+      - name: Publicar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.0 app/dist/*.exe --title "Vivet Client 1.0" --notes "Primera version" || gh release upload v1.0.0 app/dist/*.exe --clobber
