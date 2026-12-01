@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: 22
       - name: Descomprimir
-        run: Expand-Archive -Path vivet-exe.zip -DestinationPath app
+        run: Expand-Archive -Path (Get-Item *.zip).FullName -DestinationPath app
       - name: Instalar
         working-directory: app
         run: npm install
