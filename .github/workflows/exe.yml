@@ -22,4 +22,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v1.0.0 app/dist/*.exe --title "Vivet Client 1.0" --notes "Primera version" || gh release upload v1.0.0 app/dist/*.exe --clobber
+        run: |
+          v=$(node -p "require('./app/package.json').version")
+          gh release create "v$v" app/dist/*.exe --title "Vivet Client $v" --notes "Vivet Client $v" || gh release upload "v$v" app/dist/*.exe --clobber
